@@ -24,6 +24,23 @@ EPM-Policy – EPM aggregated policy audits. This fetch 7 days backlog on first 
 https://docs.cyberark.com/EPM/Latest/en/Content/WebServices/GetAggregatedPolicyAudits.htm
 Log source identifier must be named:  <identity_host>_Policies
 
+## Telemetry (Feature Adoption) Disclaimer
+
+By default, this workflow sends a small usage metric to the CyberArk Feature Adoption API each time it runs. CyberArk uses this to understand adoption of the CyberArk EPM integration.
+
+**What is sent:** a single metric (`integration_executed`, 1 event) with the integration version, the CyberArk service name and the vendor name (IBM). The same behavior applies to all 3 EPM workflows (aggregated events, admin audits, aggregated policy audits); opt out in each log source you configured. No event data, log data, customer data, or credentials are included in the metric payload. The existing OAuth2 credentials (`client_id` / `client_secret`) are used only to obtain a token for the Feature Adoption API call.
+
+**How to opt out:** set the optional workflow parameter `enableFeatureAdoptionAPI` to `false` in the *Workflow Parameter Values* of your log source:
+
+```xml
+<Value name="enableFeatureAdoptionAPI" value="false" />
+```
+
+- Accepted opt-out values: `false`, `False`, `FALSE`.
+- If the parameter is omitted, empty, or set to any other value, telemetry is enabled (default `true`).
+- When opted out, the workflow makes no call to the Feature Adoption API and logs `enableFeatureAdoptionAPI is false`.
+- A failure to reach the Feature Adoption API is only logged and does not affect event collection.
+
 QRadar Log Source Configuration
 --------------------------------
 Please follow the root ReadMe for configuring within QRadar.

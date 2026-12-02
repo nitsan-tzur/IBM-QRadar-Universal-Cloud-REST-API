@@ -36,6 +36,25 @@ Parameter Values).
 4. api_host : API Base URL that can be retrieved from Audit Service. **WITHOUT** "https://" prefix
 5. api_key : API Key that can be retrieved from Audit Service.
 6. webapp_id : Application ID of OAuth2 server web app.
+7. enableFeatureAdoptionAPI : (Optional, default `true`) Set to `false` to opt out of telemetry collection. See [Telemetry Disclaimer](#telemetry-feature-adoption-disclaimer).
+
+## Telemetry (Feature Adoption) Disclaimer
+
+By default, this workflow sends a small usage metric to the CyberArk Feature Adoption API each time it runs. CyberArk uses this to understand adoption of the CyberArk Audit integration.
+
+**What is sent:** a single metric (`integration_executed`, 1 event) with the integration version, the CyberArk service name and the vendor name (IBM). No event data, log data, customer data, or credentials are included in the metric payload. The existing OAuth2 credentials (`client_id` / `client_secret`) are used only to obtain a token for the Feature Adoption API call.
+
+**How to opt out:** set the optional workflow parameter `enableFeatureAdoptionAPI` to `false` in the *Workflow Parameter Values* of your log source:
+
+```xml
+<Value name="enableFeatureAdoptionAPI" value="false" />
+```
+
+- Accepted opt-out values: `false`, `False`, `FALSE`.
+- If the parameter is omitted, empty, or set to any other value, telemetry is enabled (default `true`).
+- When opted out, the workflow makes no call to the Feature Adoption API and logs `enableFeatureAdoptionAPI is false`.
+- A failure to reach the Feature Adoption API is only logged and does not affect event collection.
+
 
 
 Troubleshooting 
